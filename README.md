@@ -2,7 +2,7 @@
 
 一个面向 Windows 的轻量桌面小组件，用于显示已连接蓝牙设备上报给系统的电量。
 
-当前稳定版本：**1.0.2**（新增机械师 L8 Air 星闪鼠标 2.4G 电量读取）
+当前稳定版本：**1.0.3**（新增雷蛇 Viper Ultimate、AUSDOM Nona 电量读取；改为目录模式打包并提供安装包）
 
 2.0.0 目标版本仍在开发中（原开发号 2.0.0.dev2）。
 已实现 Windows 属性、标准 HID、首批厂商协议三层读取；2.4G 实机兼容性待验证。
@@ -97,7 +97,9 @@ python -m pip install pyinstaller
 python -m PyInstaller --noconfirm blpower_battery.spec
 ```
 
-或者双击 `scripts/build.bat`。输出位于 `dist/BLPowerBattery.exe`。
+或者双击 `scripts/build.bat`。输出位于 `dist/BLPowerBattery/`（目录模式，运行时请启动其中的 `BLPowerBattery.exe`，整个文件夹一起分发）。
+
+生成安装包（需 Inno Setup 6）：双击 `scripts/build_installer.bat`，输出 `dist/BLPowerBattery-Setup-<版本>.exe`（按用户安装，无需管理员权限，含开始菜单快捷方式与卸载项）。
 
 更多内容见 [架构说明](docs/architecture.md)、[开发与发布](docs/development.md)和[版本记录](docs/changelog.md)。
 

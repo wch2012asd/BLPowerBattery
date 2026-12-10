@@ -49,7 +49,9 @@ python -m pip install pyinstaller
 python -m PyInstaller --noconfirm blpower_battery.spec
 ```
 
-也可以双击 `scripts/build.bat`。生成文件位于 `dist/BLPowerBattery.exe`。
+也可以双击 `scripts/build.bat`。生成文件位于 `dist/BLPowerBattery/`（目录模式，入口为其中的 `BLPowerBattery.exe`）。
+
+安装包用 Inno Setup 6 编译：双击 `scripts/build_installer.bat`（脚本会先重建应用，再调用 `ISCC.exe` 编译 [scripts/installer.iss](installer.iss)），输出 `dist/BLPowerBattery-Setup-<版本>.exe`。安装包为按用户安装（`PrivilegesRequired=lowest`，装到 `%LOCALAPPDATA%\Programs\BLPowerBattery`），可选桌面快捷方式与开机自启，卸载项写入 HKCU。未安装 Inno Setup 时先执行 `winget install --id JRSoftware.InnoSetup -e`。
 
 构建脚本优先使用项目 `.venv`，并支持额外的 PyInstaller 参数。旧版正在运行时，可输出到独立目录：
 

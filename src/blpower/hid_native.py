@@ -265,3 +265,28 @@ class Device:
             if matches(response):
                 return response
         raise TimeoutError("No matching HID response")
+
+    def output(self, report):
+        """Send one output report (report id at [0]) for read-only vendor
+        queries, e.g. the AUSDOM battery poll the official driver issues."""
+        length = self.caps.output_length
+        if not 1 < length <= 65535 or len(report) != length:
+            raise ValueError("Vendor report incompatible with descriptor")
+        buffer = (U8 * length)()
+        c.memmove(buffer, report, length)
+        if not hid.HidD_SetOutputReport(self.handle, buffer, length):
+            raise c.WinError(c.get_last_error())
+
+    def read_input(self, deadline):
+        """Read one input report for protocols where the device pushes state
+        spontaneously (MCHOSE 0x0d battery records); no request is sent."""
+        if not self.io_handle:
+            handle = kernel.CreateFileW(self.path, 0xC0000000, 3, None, 3, 0x40000000, None)
+            if handle in (None, c.c_void_p(-1).value):
+                raise c.WinError(c.get_last_error())
+            self.io_handle = handle
+        if not self.caps.input_length:
+            raise ValueError("Vendor report incompatible with descriptor")
+        buffer = (U8 * self.caps.input_length)()
+        length = self._io(kernel.ReadFile, buffer, deadline)
+        return bytes(buffer[:length])

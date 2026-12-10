@@ -30,9 +30,8 @@ pyz = PYZ(a.pure)
 exe = EXE(
     pyz,
     a.scripts,
-    a.binaries,
-    a.datas,
     [],
+    exclude_binaries=True,
     name='BLPowerBattery',
     debug=False,
     bootloader_ignore_signals=False,
@@ -48,4 +47,17 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     icon=[str(project_root / 'assets' / 'app.ico')],
+)
+
+# onedir (not onefile): onefile unpacks ~45 MB into %TEMP%\_MEIxxxxxx on every
+# start; a stale or locked unpack directory then makes the bootloader fail with
+# "Failed to start embedded python interpreter!". onedir never unpacks.
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    name='BLPowerBattery',
 )
